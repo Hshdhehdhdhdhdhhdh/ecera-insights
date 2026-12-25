@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecera Insights</title>
+<meta name="description" content="Ecera Insights – careers, H-1B guidance and life at Ecera System.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ed,#0f1a1b);--card:light-dark(#fffefa,#162426);--soft:light-dark(#e9eee4,#1c2e2f);--ink:light-dark(#182f31,#e9efe6);--mute:light-dark(#5f6e67,#a3b3ab);--line:light-dark(#ddded5,#2a3d3e);--teal:light-dark(#1f615d,#6cc3b7);--deep:#184b49;--lime:#d5e95b;--bad:#b23b3b;--ok:#2f7d55;--serif:Newsreader,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;margin:0 0 .4em;letter-spacing:-.01em}
+a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}.btn.lime{background:var(--lime);border-color:var(--lime);color:#182f31}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+[hidden]{display:none!important}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.banner{background:var(--deep);color:#eef3e4;position:relative;overflow:hidden}
+.banner::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 78% 40%,#3d8a7e 0,transparent 55%),linear-gradient(90deg,rgba(210,236,190,.07) 1px,transparent 1px),linear-gradient(rgba(210,236,190,.07) 1px,transparent 1px);background-size:auto,32px 32px,32px 32px}
+.banner .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:34px;padding-bottom:34px}
+.banner h1{font-size:clamp(38px,5.5vw,62px);font-weight:400;color:#fff;margin:6px 0 8px}
+.banner h1 em{color:var(--lime)}
+.banner p{margin:0;color:#c9d8cc;font-size:17px;max-width:32em}
+.banner .logo{display:flex;align-items:center;gap:12px;color:#dfe9d4;font-weight:600;font-size:14px}
+.banner .logo img{width:44px;height:44px;border-radius:10px;background:#fff;padding:3px}
+.banner svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.banner .wrap{grid-template-columns:1fr}.banner svg{max-height:200px}}
+.tabs{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;padding:14px 14px;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+.tabs a.on,.tabs a:hover{color:var(--ink);border-bottom-color:var(--teal)}
+.tabs a.w{margin-left:auto;color:var(--teal)}
+</style>
+<header class="banner"><div class="wrap">
+  <div>
+    <a class="logo" href="#home" style="text-decoration:none"><img src="es-logo.png" alt="ES logo">ECERA SYSTEM</a>
+    <h1><a href="#home" style="color:inherit;text-decoration:none">Ecera <em>Insights</em></a></h1>
+    <p>Careers, H-1B guidance and life at Ecera System, with sources you can check.</p>
+  </div>
+  <svg viewBox="0 0 520 260" role="img" aria-label="Illustration: a professional walks across a bridge from one office building to another under a rising sun">
+    <defs><radialGradient id="bsun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f4f7c8"/><stop offset="1" stop-color="#d5e95b"/></radialGradient>
+    <filter id="bgr"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0"/></filter></defs>
+    <circle cx="410" cy="70" r="40" fill="url(#bsun)"/>
+    <circle cx="260" cy="130" r="118" fill="none" stroke="#d2eeb7" stroke-opacity=".22"/><circle cx="260" cy="130" r="80" fill="none" stroke="#d2eeb7" stroke-opacity=".3" stroke-dasharray="4 6"/>
+    <g fill="#0f3436"><rect x="20" y="120" width="34" height="120"/><rect x="58" y="96" width="28" height="144"/><rect x="440" y="110" width="30" height="130"/><rect x="474" y="132" width="30" height="108"/></g>
+    <g><rect x="92" y="78" width="88" height="162" rx="4" fill="#2b6f68"/><g fill="#cfe7d8" opacity=".55"><rect x="104" y="92" width="14" height="11"/><rect x="128" y="92" width="14" height="11"/><rect x="152" y="92" width="14" height="11"/><rect x="104" y="114" width="14" height="11"/><rect x="128" y="114" width="14" height="11"/><rect x="152" y="114" width="14" height="11"/><rect x="104" y="136" width="14" height="11"/><rect x="128" y="136" width="14" height="11"/><rect x="152" y="136" width="14" height="11"/><rect x="104" y="158" width="14" height="11"/><rect x="128" y="158" width="14" height="11"/><rect x="152" y="158" width="14" height="11"/></g></g>
+    <g><rect x="336" y="58" width="100" height="182" rx="4" fill="#327f76"/><g fill="#d5e95b" opacity=".85"><rect x="348" y="74" width="16" height="11"/><rect x="376" y="74" width="16" height="11"/><rect x="404" y="74" width="16" height="11"/><rect x="348" y="98" width="16" height="11"/><rect x="376" y="98" width="16" height="11"/><rect x="404" y="98" width="16" height="11"/><rect x="348" y="122" width="16" height="11"/><rect x="376" y="122" width="16" height="11"/><rect x="404" y="122" width="16" height="11"/><rect x="348" y="146" width="16" height="11"/><rect x="376" y="146" width="16" height="11"/><rect x="404" y="146" width="16" height="11"/></g><rect x="358" y="176" width="56" height="22" rx="4" fill="#fff"/><text x="386" y="192" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="13" fill="#184b49">ES</text></g>
+    <path d="M180 196 Q258 150 336 196" fill="none" stroke="#d5e95b" stroke-width="5"/><path d="M180 206 L336 206" stroke="#cfe7d8" stroke-width="4"/>
+    <g stroke="#cfe7d8" stroke-opacity=".6" stroke-width="2"><line x1="210" y1="181" x2="210" y2="206"/><line x1="240" y1="170" x2="240" y2="206"/><line x1="270" y1="168" x2="270" y2="206"/><line x1="300" y1="176" x2="300" y2="206"/></g>
+    <g transform="translate(250 150)"><circle cx="8" cy="7" r="6.5" fill="#e3b58c"/><path d="M1.5 5 q6.5 -9 13 0" fill="#2c2017"/><rect x="1" y="14" width="14" height="20" rx="5" fill="#f3f6ef"/><rect x="11" y="20" width="12" height="9" rx="1.5" fill="#7a5530"/><path d="M4 34 l-3 18 M12 34 l5 18" stroke="#1d3436" stroke-width="4" stroke-linecap="round"/></g>
+    <rect x="0" y="240" width="520" height="20" fill="#0d2c2e"/>
+    <rect width="520" height="260" filter="url(#bgr)"/>
+  </svg>
+</div></header>
+<nav class="tabs" aria-label="Blog pages"><div class="wrap" id="tabs">
+  <a href="#home" data-v="home">Home</a>
+  <a href="#label-h1b" data-v="label-h1b">H-1B Sponsorship</a>
+  <a href="#label-transfer" data-v="label-transfer">H-1B Transfer</a>
+  <a href="#label-careers" data-v="label-careers">Careers</a>
+  <a href="#about" data-v="about">About</a>
+  <a href="#contact" data-v="contact">Contact</a>
+  <a href="#write" data-v="write" class="w" id="tabWrite" hidden>Write a blog</a>
+  <a href="#inbox" data-v="inbox" class="w" id="tabInbox" hidden style="margin-left:0">Inbox</a>
+  <a href="#home" class="w" id="tabLogout" hidden style="margin-left:0">Log out</a>
+</div></nav>
+
+<style>
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:32px;padding-top:28px;padding-bottom:56px;align-items:start}
+@media(max-width:940px){.layout{grid-template-columns:1fr}}
+.dh{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--mute);text-transform:uppercase;margin:0 0 10px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;margin-bottom:26px}
+.post h2.t{font-size:clamp(24px,2.6vw,30px);margin:0 0 6px}.post h2.t a{color:var(--ink);text-decoration:none}.post h2.t a:hover{color:var(--teal)}
+.by{font-size:14px;color:var(--mute);margin-bottom:14px}
+.cov{display:block;width:100%;aspect-ratio:16/8;border-radius:8px;overflow:hidden;background:var(--soft)}.cov img,.cov svg{width:100%;height:100%;object-fit:cover;display:block}
+.snip{margin:14px 0 6px;color:var(--ink)}
+.more{font-weight:700;text-decoration:none}
+.labels{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.lab{display:inline-block;padding:3px 10px;border-radius:4px;background:var(--soft);color:var(--teal);font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+.feat{border:2px solid var(--teal)}
+.feat .fl{display:inline-block;background:var(--lime);color:#182f31;font-weight:700;font-size:12px;padding:3px 10px;border-radius:4px;margin-bottom:10px;letter-spacing:.04em}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pager a,.pager button{font-weight:700;background:none;border:0;color:var(--teal);cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.status{padding:12px 16px;border-radius:8px;background:var(--soft);margin-bottom:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.empty{padding:36px;text-align:center;border:2px dashed var(--line);border-radius:10px;color:var(--mute)}
+</style>
+<div class="wrap layout">
+<main id="main">
+
+<section id="v-list" class="view">
+  <div id="listStatus" class="status" hidden></div>
+  <div id="featBox"></div>
+  <div id="postList"></div>
+  <div class="pager" id="pager"></div>
+</section>
+
+<style>
+.full .t{font-size:clamp(28px,4vw,42px)!important}
+.tk{background:var(--soft);border-radius:10px;padding:18px 20px;margin:20px 0;border-top:3px solid var(--teal)}
+.tk h3{font-size:22px}.tk ol{margin:0;padding-left:1.3em}.tk li{margin:.35em 0}
+.body{font-size:17.5px;line-height:1.78}
+.body h2{font-size:27px;margin:1.5em 0 .45em}.body h3{font-size:21px;margin:1.2em 0 .35em}
+.body ul{padding-left:1.3em}.body li{margin:.3em 0}.body li::marker{color:var(--teal)}
+.body blockquote{margin:1.2em 0;padding:14px 18px;border-radius:8px;background:var(--soft)}
+.body img{max-width:100%;border-radius:8px;display:block;margin:1em 0}
+.faq{margin-top:30px}.faq h2{font-size:26px}
+.faq details{border-top:1px solid var(--line);padding:12px 0}.faq summary{cursor:pointer;font-weight:700;min-height:32px;list-style-position:outside}
+.faq details p{margin:8px 0 0;color:var(--mute)}
+.srcs{margin-top:28px;padding:18px 20px;border-radius:10px;background:var(--soft)}.srcs h3{font-size:20px}.srcs li{overflow-wrap:anywhere;margin:.3em 0}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.nocom{margin-top:22px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;color:var(--mute);font-size:15px}
+.cta{margin-top:24px;padding:22px;border-radius:10px;background:var(--deep);color:#eef3e4;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cta img{width:52px;height:52px;border-radius:10px;background:#fff;padding:3px}.cta p{margin:0;color:#c9d8cc}.cta b{font-family:var(--serif);font-size:21px;font-weight:500}
+.disc{font-size:14px;color:var(--mute);margin-top:18px}
+</style>
+<section id="v-post" class="view" hidden></section>
+
+<section id="v-about" class="view" hidden>
+  <article class="post full">
+    <h2 class="t">About Ecera System</h2>
+    <div class="cov" id="aboutCov"></div>
+    <div class="body">
+      <p>Ecera System is an IT services and staffing company with its head office in Farmington Hills, Michigan, USA, and a team in India. It was founded in 2020.</p>
+      <h2>What we do</h2>
+      <ul><li>IT staffing and talent solutions for U.S. client projects</li><li>Software development and consulting</li><li>Web design and digital marketing</li><li>H-1B sponsorship, transfer and extension support for eligible candidates</li></ul>
+      <h2>About this blog</h2>
+      <p>Ecera Insights shares practical guides on H-1B sponsorship, H-1B transfer, education evaluation, U.S. IT careers and life at Ecera System. Every guide links to official sources such as USCIS and the U.S. Department of Labor, so you can check what applies to you today.</p>
+      <blockquote>Articles are general information, not legal advice or a promise of any outcome.</blockquote>
+    </div>
+    <div class="share"><a class="btn" href="https://www.linkedin.com/company/ecera" target="_blank" rel="noopener">Ecera System on LinkedIn</a><a class="btn" href="https://www.youtube.com/@ecerasystem6519" target="_blank" rel="noopener">YouTube</a><a class="btn dark" href="#contact">Contact us</a></div>
+  </article>
+</section>
+
+<style>
+.f{display:grid;gap:6px;margin-bottom:14px}.f label{font-weight:600;font-size:15px}
+.f input,.f select,.f textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.f textarea{min-height:120px;resize:vertical;line-height:1.55}
+.hint{font-size:14px;color:var(--mute)}
+.msg{padding:12px 14px;border-radius:8px;margin:0 0 14px;font-weight:500}
+.msg.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.msg.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+</style>
+<section id="v-contact" class="view" hidden>
+  <article class="post full">
+    <h2 class="t">Contact Ecera System</h2>
+    <p class="by">Send a message to the HR team. We reply by email.</p>
+    <div id="cMsg" hidden></div>
+    <form id="cForm" novalidate><input name="website" id="cWeb" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <div class="f"><label for="cName">Name</label><input id="cName" maxlength="80" autocomplete="name" required></div>
+      <div class="f"><label for="cEmail">Email</label><input id="cEmail" type="email" maxlength="200" autocomplete="email" required></div>
+      <div class="f"><label for="cTopic">Topic</label><select id="cTopic"><option>H-1B transfer</option><option>H-1B sponsorship</option><option>Job application</option><option>Education evaluation</option><option>Other question</option></select></div>
+      <div class="f"><label for="cBody">Message</label><textarea id="cBody" maxlength="2000" required placeholder="Write your question. Please don't include passport numbers or passwords."></textarea></div>
+      <button class="btn dark" type="submit" id="cSend">Send message</button>
+    </form>
+    <p class="hint" style="margin-top:16px">You can also email us directly at <a href="mailto:us.hr@ecerasystem.com">us.hr@ecerasystem.com</a> (us.hr@ecerasystem.com). Head office: Farmington Hills, Michigan, USA.</p>
+  </article>
+</section>
+
+<style>
+.ed{display:grid;gap:4px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}@media(max-width:560px){.row2{grid-template-columns:1fr}}
+.tb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.tb button,.tb label{min-height:38px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:var(--soft);cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center}
+#fBody{min-height:320px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+.mrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.mrow b{flex:1 1 220px}
+dialog{border:0;border-radius:12px;padding:22px;max-width:420px;background:var(--card);color:var(--ink)}dialog::backdrop{background:rgba(5,15,15,.55)}
+</style>
+<section id="v-write" class="view" hidden>
+  <article class="post">
+    <h2 class="t" id="edTitle">Write a blog</h2>
+    <div id="edLocked" class="empty" hidden></div>
+    <div id="edMsg" hidden></div>
+    <form id="postForm" novalidate>
+      <div class="f"><label for="fTitle">Title</label><input id="fTitle" maxlength="140" required></div>
+      <div class="row2"><div class="f"><label for="fCat">Label</label><select id="fCat"></select></div><div class="f"><label for="fBy">Posted by</label><input id="fBy" maxlength="60" value="Ecera System Team"></div></div>
+      <div class="f"><label for="fExc">Snippet (shown on the home page)</label><textarea id="fExc" maxlength="300" style="min-height:80px"></textarea></div>
+      <div class="f"><label>Cover image</label><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label class="btn" for="fCover">Upload image</label><input id="fCover" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><button type="button" class="btn" id="covClear">Use label illustration</button><span class="hint" id="covInfo">Label illustration is used</span></div></div>
+      <div class="f"><label for="fTk">Key takeaways (one per line)</label><textarea id="fTk" style="min-height:90px"></textarea></div>
+      <div class="f"><label for="fBody">Blog</label>
+        <div class="tb"><button type="button" data-ins="## ">Heading</button><button type="button" data-ins="### ">Subheading</button><button type="button" data-wrap="**">Bold</button><button type="button" data-ins="- ">Bullet</button><button type="button" data-ins="> ">Note box</button><button type="button" id="insLink">Link</button><label for="fImg">Image</label><input id="fImg" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden></div>
+        <textarea id="fBody"></textarea><span class="hint">## heading · ### subheading · - bullet · &gt; note box · **bold** · [text](https://link)</span></div>
+      <div class="f"><label for="fFaq">FAQs (one per line: Question | Answer)</label><textarea id="fFaq" style="min-height:90px"></textarea></div>
+      <div class="f"><label for="fSrc">Sources (one per line: Name | https://link)</label><textarea id="fSrc" style="min-height:90px"></textarea></div>
+      <div class="f"><label for="fTags">Extra tags (comma separated)</label><input id="fTags"></div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:14px"><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="fFeat" style="width:20px;height:20px"> Show as Featured post</label><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="fNotify" style="width:20px;height:20px"> Email this blog to subscribers</label></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn dark" type="submit" id="pubBtn">Publish blog</button><button class="btn" type="button" id="draftBtn">Save draft</button><button class="btn" type="button" id="pvBtn">Preview</button><button class="btn" type="button" id="resetBtn">Clear</button></div>
+    </form>
+  </article>
+  <div id="pvBox" hidden></div>
+  <article class="post" id="manage" hidden><h2 class="t" style="font-size:24px">All blogs</h2><div id="mineList"></div><h2 class="t" style="font-size:24px;margin-top:22px">Drafts</h2><div id="draftList"></div></article>
+  <dialog id="dlg"><h3 id="dlgT" style="font-size:21px"></h3><p id="dlgP" class="hint"></p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" id="dlgNo">Cancel</button><button class="btn" id="dlgYes" style="background:var(--bad);border-color:var(--bad);color:#fff">Delete</button></div></dialog>
+</section>
+
+<section id="v-login" class="view" hidden>
+  <article class="post" style="max-width:460px">
+    <h2 class="t">Admin login</h2>
+    <p class="by">Log in to write blogs and read messages.</p>
+    <div id="lMsg" hidden></div>
+    <form id="loginForm"><div class="f"><label for="lPass">Admin password</label><input id="lPass" type="password" autocomplete="current-password" required></div><button class="btn dark" type="submit">Log in</button></form>
+  </article>
+</section>
+
+<section id="v-inbox" class="view" hidden>
+  <article class="post">
+    <h2 class="t">Inbox</h2>
+    <p class="by">Messages from the contact form and email subscribers. Only admins can see this.</p>
+    <div id="inboxList"></div>
+    <h2 class="t" style="font-size:24px;margin-top:24px">Email subscribers</h2>
+    <div id="subList"></div>
+  </article>
+</section>
+</main>
+
+<style>
+aside.side{display:grid;gap:22px}
+.gad{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.gad h3{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid var(--teal)}
+.sf{display:flex;gap:8px}.sf input{flex:1;min-height:44px;border:1px solid var(--line);border-radius:6px;padding:0 12px;background:var(--bg);font-size:16px}
+.prof{display:flex;gap:14px;align-items:center}.prof img{width:64px;height:64px;border-radius:12px;background:#fff;padding:4px;border:1px solid var(--line)}
+.pick{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none;color:var(--ink);padding:8px 0}
+.pick .cov{aspect-ratio:4/3;border-radius:6px}.pick b{font-family:var(--serif);font-weight:500;font-size:16px;line-height:1.25}
+.lablist{list-style:none;margin:0;padding:0;display:grid;gap:4px}.lablist a{display:flex;justify-content:space-between;text-decoration:none;color:var(--ink);padding:6px 0;border-bottom:1px dashed var(--line)}.lablist a span{color:var(--mute)}
+.arch details{margin:2px 0}.arch summary{cursor:pointer;font-weight:600;padding:4px 0}.arch ul{list-style:none;margin:2px 0 6px;padding-left:16px}.arch a{text-decoration:none}
+</style>
+<aside class="side">
+  <div class="gad"><h3>Search this blog</h3><form class="sf" id="sForm"><input id="sQ" type="search" placeholder="e.g. LCA, I-94" aria-label="Search this blog"><button class="btn dark" type="submit">Search</button></form></div>
+  <div class="gad"><h3>About</h3><div class="prof"><img src="es-logo.png" alt="ES logo"><div><b>Ecera System</b><div class="hint">IT staffing and H-1B support. Head office in Farmington Hills, Michigan, USA.</div></div></div><a class="more" href="#about" style="display:inline-block;margin-top:10px">View full profile »</a></div>
+  <div class="gad"><h3>Editor's picks</h3><div id="picks"></div></div>
+  <div class="gad"><h3>Labels</h3><ul class="lablist" id="labList"></ul></div>
+  <div class="gad arch"><h3>Blog archive</h3><div id="archive"></div></div>
+  <div class="gad"><h3>Follow by email</h3><p class="hint" style="margin-top:0">Get new Ecera Insights posts by email.</p><div id="subMsg" hidden></div><form class="sf" id="subForm"><input id="subEmail" type="email" placeholder="Your email" aria-label="Email address" autocomplete="email"><button class="btn lime" type="submit">Follow</button></form></div>
+  <div class="gad"><h3>Contact form</h3><div id="gMsg" hidden></div><form id="gForm" novalidate><input name="website" id="gWeb" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><div class="f"><label for="gName">Name</label><input id="gName" maxlength="80" autocomplete="name"></div><div class="f"><label for="gEmail">Email</label><input id="gEmail" type="email" maxlength="200" autocomplete="email"></div><div class="f"><label for="gBody">Message</label><textarea id="gBody" maxlength="2000" style="min-height:90px"></textarea></div><button class="btn dark" type="submit" style="width:100%">Send</button></form></div>
+</aside>
+</div>
+
+<style>
+footer{background:var(--deep);color:#c9d8cc;padding:30px 0}
+footer .wrap{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+footer a{color:#fff}footer img{width:36px;height:36px;border-radius:8px;background:#fff;padding:2px;vertical-align:middle;margin-right:8px}
+</style>
+<footer><div class="wrap">
+  <div><img src="es-logo.png" alt="ES logo"><b style="color:#fff">Ecera System</b> · Farmington Hills, Michigan, USA · <a href="mailto:us.hr@ecerasystem.com">us.hr@ecerasystem.com</a></div>
+  <div>© <span id="yr"></span> Ecera Insights. General information, not legal advice. <a href="#login" id="ftLogin">Admin login</a></div>
+</div></footer>
+
+<script>
+{
+const CATS=[
+ {id:'h1b',name:'H-1B Sponsorship',scene:'doorway'},
+ {id:'transfer',name:'H-1B Transfer',scene:'crossing'},
+ {id:'education',name:'Education Evaluation',scene:'cap'},
+ {id:'careers',name:'Careers',scene:'blueprint'},
+ {id:'onboarding',name:'Onboarding',scene:'desk'},
+ {id:'company',name:'Company',scene:'bridge'}];
+const catOf=id=>CATS.find(c=>c.id===id)||CATS[5];
+const $=id=>document.getElementById(id);
+function el(tag,props={},kids=[]){const e=document.createElement(tag);for(const k in props){const v=props[k];if(k==='text')e.textContent=v;else if(k==='cls')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}for(const c of[].concat(kids))if(c!=null)e.append(c);return e}
+const G='<filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .08 0"/></filter>';
+const SCENES={
+ doorway:['#2a6f68','#173c3f','<g opacity=".95"><rect x="110" y="120" width="190" height="130" rx="6" fill="#e8efe3" transform="rotate(-8 205 185)"/><rect x="130" y="110" width="190" height="130" rx="6" fill="#f6f8f1" transform="rotate(-3 225 175)"/><rect x="150" y="100" width="190" height="130" rx="6" fill="#fffefa"/><rect x="170" y="122" width="110" height="10" rx="4" fill="#1f615d"/><rect x="170" y="144" width="150" height="7" rx="3" fill="#c9d4c7"/><rect x="170" y="160" width="130" height="7" rx="3" fill="#c9d4c7"/><rect x="170" y="176" width="140" height="7" rx="3" fill="#c9d4c7"/><circle cx="310" cy="205" r="13" fill="#2f7d55"/><path d="M303 205 l5 5 9 -10" stroke="#fff" stroke-width="3" fill="none"/></g><rect x="430" y="70" width="110" height="200" rx="6" fill="#0f2d2f"/><path d="M440 80 h90 v190 h-90z" fill="#f4f7c8"/><path d="M440 80 l60 18 v186 l-60 -14z" fill="#2a6f68"/><circle cx="490" cy="180" r="4" fill="#d5e95b"/><path d="M360 255 L440 270" stroke="#f4f7c8" stroke-opacity=".5" stroke-width="40"/>'],
+ crossing:['#327f76','#163a3d','<circle cx="520" cy="80" r="44" fill="#d5e95b" opacity=".9"/><rect x="60" y="110" width="120" height="190" rx="5" fill="#235e58"/><g fill="#cfe7d8" opacity=".55"><rect x="76" y="128" width="20" height="14"/><rect x="110" y="128" width="20" height="14"/><rect x="144" y="128" width="20" height="14"/><rect x="76" y="158" width="20" height="14"/><rect x="110" y="158" width="20" height="14"/><rect x="144" y="158" width="20" height="14"/><rect x="76" y="188" width="20" height="14"/><rect x="110" y="188" width="20" height="14"/><rect x="144" y="188" width="20" height="14"/></g><rect x="440" y="90" width="140" height="210" rx="5" fill="#2a7068"/><g fill="#d5e95b" opacity=".85"><rect x="458" y="110" width="22" height="14"/><rect x="496" y="110" width="22" height="14"/><rect x="534" y="110" width="22" height="14"/><rect x="458" y="142" width="22" height="14"/><rect x="496" y="142" width="22" height="14"/><rect x="534" y="142" width="22" height="14"/><rect x="458" y="174" width="22" height="14"/><rect x="496" y="174" width="22" height="14"/><rect x="534" y="174" width="22" height="14"/></g><path d="M180 250 Q310 180 440 250" fill="none" stroke="#d5e95b" stroke-width="7"/><path d="M180 262 L440 262" stroke="#e8efe3" stroke-width="6"/><g stroke="#e8efe3" stroke-opacity=".55" stroke-width="3"><line x1="225" y1="232" x2="225" y2="262"/><line x1="270" y1="216" x2="270" y2="262"/><line x1="315" y1="213" x2="315" y2="262"/><line x1="360" y1="219" x2="360" y2="262"/><line x1="400" y1="234" x2="400" y2="262"/></g><g transform="translate(300 178) scale(1.5)"><circle cx="8" cy="7" r="6.5" fill="#e3b58c"/><path d="M1.5 5 q6.5 -9 13 0" fill="#2c2017"/><rect x="1" y="14" width="14" height="20" rx="5" fill="#fffefa"/><rect x="11" y="20" width="12" height="9" rx="1.5" fill="#7a5530"/><path d="M4 34 l-3 18 M12 34 l5 18" stroke="#12292b" stroke-width="4" stroke-linecap="round"/></g>'],
+ cap:['#2c6d74','#14363b','<rect x="150" y="230" width="340" height="30" rx="4" fill="#e8efe3"/><rect x="170" y="204" width="300" height="28" rx="4" fill="#d5e95b"/><rect x="190" y="180" width="260" height="26" rx="4" fill="#fffefa"/><path d="M320 70 L470 125 L320 180 L170 125Z" fill="#102a2d"/><path d="M240 150 v35 q80 34 160 0 v-35 l-80 30z" fill="#1a3f42"/><path d="M450 132 v62" stroke="#d5e95b" stroke-width="5"/><circle cx="450" cy="200" r="9" fill="#d5e95b"/><g transform="translate(470 60) rotate(10)"><rect width="110" height="80" rx="5" fill="#fffefa"/><rect x="14" y="16" width="70" height="8" rx="3" fill="#1f615d"/><rect x="14" y="34" width="82" height="6" rx="3" fill="#c9d4c7"/><rect x="14" y="48" width="60" height="6" rx="3" fill="#c9d4c7"/><circle cx="88" cy="62" r="9" fill="#d5e95b"/></g>'],
+ blueprint:['#2b6b75','#13343a','<rect x="90" y="190" width="460" height="100" rx="8" fill="#1d4b52"/><rect x="150" y="150" width="340" height="110" rx="6" fill="#e3eef0" transform="skewX(-10)"/><g stroke="#2b6b75" stroke-opacity=".35" stroke-width="1.5"><path d="M180 165 h300 M175 190 h300 M170 215 h300 M165 240 h300"/><path d="M220 155 v100 M290 155 v100 M360 155 v100 M430 155 v100"/></g><path d="M230 230 l40 -40 40 25 70 -55" stroke="#1f615d" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g><circle cx="140" cy="120" r="24" fill="#e3b58c"/><path d="M116 112 q24 -28 48 0" fill="#2c2017"/><rect x="108" y="146" width="64" height="60" rx="24" fill="#d5e95b"/></g><g><circle cx="320" cy="95" r="24" fill="#c99872"/><path d="M296 90 q24 -30 48 0" fill="#1b1410"/><rect x="288" y="121" width="64" height="40" rx="22" fill="#fffefa"/></g><g><circle cx="500" cy="120" r="24" fill="#e7c09a"/><path d="M476 108 q24 -22 48 0 v14 q-24 -10 -48 0z" fill="#6b3f22"/><rect x="468" y="146" width="64" height="60" rx="24" fill="#cfe7d8"/></g>'],
+ desk:['#3a7f73','#173b3c','<rect x="380" y="40" width="200" height="170" rx="6" fill="#f4f7c8" opacity=".9"/><path d="M380 125 h200 M480 40 v170" stroke="#3a7f73" stroke-width="6"/><circle cx="530" cy="85" r="22" fill="#d5e95b"/><rect x="40" y="240" width="560" height="22" rx="4" fill="#0f2d2f"/><rect x="120" y="140" width="170" height="104" rx="8" fill="#102a2d"/><rect x="130" y="150" width="150" height="80" rx="4" fill="#cfe7d8"/><rect x="142" y="162" width="80" height="8" rx="3" fill="#1f615d"/><rect x="142" y="178" width="120" height="6" rx="3" fill="#8fb2a5"/><rect x="142" y="190" width="100" height="6" rx="3" fill="#8fb2a5"/><rect x="100" y="240" width="210" height="8" rx="3" fill="#2a4f51"/><g transform="translate(330 150)"><rect width="100" height="88" rx="5" fill="#fffefa"/><g stroke="#1f615d" stroke-width="3" fill="none"><path d="M12 20 l5 5 9 -10"/><path d="M12 44 l5 5 9 -10"/><path d="M12 68 l5 5 9 -10"/></g><rect x="36" y="18" width="52" height="6" rx="3" fill="#c9d4c7"/><rect x="36" y="42" width="44" height="6" rx="3" fill="#c9d4c7"/><rect x="36" y="66" width="48" height="6" rx="3" fill="#c9d4c7"/></g><g transform="translate(460 196)"><rect width="36" height="44" rx="6" fill="#d5e95b"/><path d="M36 12 q14 0 14 12 t-14 12" stroke="#d5e95b" stroke-width="5" fill="none"/><path d="M10 -6 q6 -10 0 -18 M22 -6 q6 -10 0 -18" stroke="#fffefa" stroke-opacity=".6" stroke-width="3" fill="none"/></g>'],
+ bridge:['#2f7469','#14363a','<circle cx="320" cy="170" r="130" fill="none" stroke="#d2eeb7" stroke-opacity=".25"/><circle cx="320" cy="170" r="90" fill="none" stroke="#d2eeb7" stroke-opacity=".35" stroke-dasharray="5 7"/><path d="M110 250 Q320 70 530 250" fill="none" stroke="#d5e95b" stroke-width="8"/><path d="M110 250 H530" stroke="#e8efe3" stroke-width="6"/><g stroke="#e8efe3" stroke-opacity=".5" stroke-width="3"><line x1="170" y1="200" x2="170" y2="250"/><line x1="230" y1="165" x2="230" y2="250"/><line x1="290" y1="150" x2="290" y2="250"/><line x1="350" y1="150" x2="350" y2="250"/><line x1="410" y1="165" x2="410" y2="250"/><line x1="470" y1="200" x2="470" y2="250"/></g><g fill="#fffefa"><circle cx="110" cy="250" r="16"/><circle cx="530" cy="250" r="16"/></g><g transform="translate(276 120)"><rect width="88" height="44" rx="10" fill="#fffefa"/><text x="44" y="30" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="20" fill="#184b49">ES</text></g><g fill="#cfe7d8"><circle cx="200" cy="96" r="10"/><circle cx="440" cy="96" r="10"/><circle cx="320" cy="60" r="10"/></g><path d="M200 96 L320 60 L440 96" stroke="#cfe7d8" stroke-opacity=".5" stroke-width="2" fill="none"/>']};
+function coverSVG(cat){const k=catOf(cat).scene,s=SCENES[k];return `<svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${catOf(cat).name} illustration"><defs><linearGradient id="sg-${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${s[0]}"/><stop offset="1" stop-color="${s[1]}"/></linearGradient>${G}</defs><rect width="640" height="320" fill="url(#sg-${k})"/><g stroke="#d2eeb7" stroke-opacity=".06">${Array.from({length:20},(_,i)=>`<line x1="${i*34}" y1="0" x2="${i*34}" y2="320"/>`).join('')}</g>${s[2]}<rect width="640" height="320" filter="url(#gr)"/><g transform="translate(18 278)"><rect width="50" height="26" rx="6" fill="#fffefa"/><text x="25" y="18" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="14" fill="#184b49">ES</text></g></svg>`}
+function coverEl(p,a){const d=el(a?'a':'div',a?{cls:'cov',href:a,'aria-label':p.title||''}:{cls:'cov'});if(p.cover&&/^[a-f0-9]{20}$/.test(p.cover))d.append(el('img',{src:'/img/'+p.cover,alt:p.title||'Cover image',loading:'lazy'}));else d.innerHTML=coverSVG(p.cat);return d}
+const longDate=ms=>new Date(ms).toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const shortDate=ms=>new Date(ms).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
+const readMin=t=>Math.max(1,Math.round((t||'').split(/\s+/).length/200));
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const ym=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+function inline(text,parent){const re=/\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;let last=0,m;while((m=re.exec(text))){if(m.index>last)parent.append(text.slice(last,m.index));if(m[1]!=null)parent.append(el('strong',{text:m[1]}));else{const u=m[3];if(/^(https:\/\/|mailto:)/i.test(u))parent.append(el('a',{href:u,target:'_blank',rel:'noopener',text:m[2]}));else parent.append(m[2])}last=re.lastIndex}if(last<text.length)parent.append(text.slice(last))}
+function renderBody(src,box){box.replaceChildren();let ul=null,para=[];const fp=()=>{if(para.length){const p=el('p');inline(para.join(' '),p);box.append(p);para=[]}};
+ for(const raw of (src||'').split('\n')){const l=raw.trimEnd();let m;
+  if((m=l.match(/^!\[([^\]]*)\]\(\/img\/([a-f0-9]{20})\)$/))){fp();ul=null;box.append(el('img',{src:'/img/'+m[2],alt:m[1]||'Image',loading:'lazy'}));continue}
+  if(/^[-*] /.test(l)){fp();if(!ul){ul=el('ul');box.append(ul)}const li=el('li');inline(l.slice(2),li);ul.append(li);continue}
+  ul=null;
+  if(l.startsWith('### ')){fp();box.append(el('h3',{text:l.slice(4)}));continue}
+  if(l.startsWith('## ')){fp();box.append(el('h2',{text:l.slice(3)}));continue}
+  if(l.startsWith('> ')){fp();const q=el('blockquote');inline(l.slice(2),q);box.append(q);continue}
+  if(!l.trim()){fp();continue}para.push(l.trim())}
+ fp()}
+
+let canEdit=false,POSTS=[],loaded=false,failed=false,editing=null,coverId='',DRAFTS=[],MSGS=[],SUBS=[],curDraft=null;
+const st={page:0,q:'',per:5};
+const byNew=a=>[...a].sort((x,y)=>y.createdAt-x.createdAt);
+const sources=p=>(p.sources||[]).filter(s=>s&&s.url&&/^(https:\/\/|mailto:)/i.test(s.url));
+
+function labelsRow(p){return el('div',{cls:'labels'},['Labels: ',el('a',{cls:'lab',href:'#label-'+catOf(p.cat).id,text:catOf(p.cat).name}),...(p.tags||[]).slice(0,4).map(t=>el('span',{cls:'lab',style:'color:var(--mute)',text:t}))])}
+function postCard(p,feat){const href='#post-'+p.id;const a=el('article',{cls:'post'+(feat?' feat':'')},[feat?el('span',{cls:'fl',text:'FEATURED POST'}):null,el('h2',{cls:'t'},[el('a',{href,text:p.title})]),el('div',{cls:'by',text:'Posted by '+(p.byline||'Ecera System Team')+' · '+readMin(p.body)+' min read'}),coverEl(p,href),el('p',{cls:'snip',text:p.excerpt||''}),el('a',{cls:'more',href,text:'Read more »'}),labelsRow(p)]);return a}
+
+function renderList(mode,arg){const box=$('postList'),fb=$('featBox'),pg=$('pager'),ls=$('listStatus');box.replaceChildren();fb.replaceChildren();pg.replaceChildren();ls.hidden=true;
+ if(!loaded){box.append(el('div',{cls:'empty',text:'Loading posts…'}));return}
+ if(failed){box.append(el('div',{cls:'empty',text:'Blogs could not load. Please reload this page.'}));return}
+ let list=byNew(POSTS).filter(p=>p.status!=='draft'),title='';
+ if(mode==='label'){list=list.filter(p=>p.cat===arg);title='Showing posts with the label '+catOf(arg).name}
+ if(mode==='archive'){list=list.filter(p=>ym(p.createdAt)===arg);const [y,m]=arg.split('-');title='Showing posts from '+MONTHS[+m-1]+' '+y}
+ if(mode==='search'){const q=st.q.toLowerCase();list=list.filter(p=>[p.title,p.excerpt,p.body,(p.tags||[]).join(' '),(p.takeaways||[]).join(' '),catOf(p.cat).name].join(' ').toLowerCase().includes(q));title='Showing posts matching the search for "'+st.q+'"'}
+ if(title){ls.hidden=false;ls.replaceChildren(el('span',{text:title+' ('+list.length+')'}),el('a',{href:'#home',cls:'more',text:'Show all posts'}))}
+ if(mode==='home'&&st.page===0){const f=list.find(p=>p.featured)||list[0];if(f){fb.append(postCard(f,true));list=list.filter(p=>p!==f)}}
+ if(!list.length&&!fb.childNodes.length){box.append(el('div',{cls:'empty'},[el('p',{text:POSTS.length?'No posts found.':'No posts yet.',style:'margin:0 0 10px'}),canEdit?el('a',{cls:'btn dark',href:'#write',text:'Write the first blog'}):null]));return}
+ const start=st.page*st.per,pageItems=list.slice(start,start+st.per);let lastDay='';
+ for(const p of pageItems){const d=longDate(p.createdAt);if(d!==lastDay){box.append(el('h4',{cls:'dh',text:d}));lastDay=d}box.append(postCard(p))}
+ const newer=st.page>0,older=start+st.per<list.length;
+ pg.append(newer?el('button',{type:'button',text:'« Newer posts',onclick:()=>{st.page--;renderList(mode,arg);scrollTo(0,0)}}):el('span'),el('a',{href:'#home',text:'Home'}),older?el('button',{type:'button',text:'Older posts »',onclick:()=>{st.page++;renderList(mode,arg);scrollTo(0,0)}}):el('span'))}
+
+function renderPost(id){const v=$('v-post');v.replaceChildren();const p=POSTS.find(x=>x.id===id);
+ if(!p){v.append(el('div',{cls:'empty',text:loaded?'This post was not found. It may have been removed.':'Loading post…'}));return}
+ document.title=p.title+' | Ecera Insights';
+ const art=el('article',{cls:'post full'});
+ art.append(el('h4',{cls:'dh',text:longDate(p.createdAt)}),el('h2',{cls:'t',text:p.title}),el('div',{cls:'by',text:'Posted by '+(p.byline||'Ecera System Team')+' · '+readMin(p.body)+' min read'+(p.updatedAt&&p.updatedAt-p.createdAt>864e5?' · Updated '+shortDate(p.updatedAt):'')}),coverEl(p));
+ if(p.takeaways&&p.takeaways.length)art.append(el('div',{cls:'tk'},[el('h3',{text:'Key takeaways'}),el('ol',{},p.takeaways.map(t=>el('li',{text:t})))]));
+ const body=el('div',{cls:'body'});renderBody(p.body,body);art.append(body);
+ if(p.faqs&&p.faqs.length)art.append(el('div',{cls:'faq'},[el('h2',{text:'Frequently asked questions'}),...p.faqs.map((f,i)=>{const d=el('details',{},[el('summary',{text:f.q}),el('p',{text:f.a})]);if(!i)d.open=true;return d})]));
+ const s=sources(p);if(s.length)art.append(el('div',{cls:'srcs'},[el('h3',{text:'Sources and further reading'}),el('ul',{},s.map(x=>el('li',{},[el('a',{href:x.url,target:'_blank',rel:'noopener',text:x.label||x.url})])))]));
+ const url=location.href;const share=el('div',{cls:'share'},[el('button',{cls:'btn',type:'button',text:'Copy link',onclick:async e=>{try{await navigator.clipboard.writeText(url);e.target.textContent='Link copied'}catch{e.target.textContent='Copy failed'}}}),el('a',{cls:'btn',href:'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url),target:'_blank',rel:'noopener',text:'Share on LinkedIn'}),el('a',{cls:'btn',href:'https://x.com/intent/post?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(p.title),target:'_blank',rel:'noopener',text:'Share on X'})]);
+ if(canEdit)share.append(el('a',{cls:'btn dark',href:'#edit-'+p.id,text:'Edit post'}));
+ art.append(share,labelsRow(p),el('div',{cls:'nocom',text:'Comments are turned off for this post. Questions? Use the contact form.'}),el('div',{cls:'cta'},[el('img',{src:'es-logo.png',alt:'ES logo'}),el('div',{style:'flex:1 1 220px'},[el('b',{text:'Questions about your H-1B?'}),el('p',{text:'Email the Ecera System HR team: us.hr@ecerasystem.com'})]),el('a',{cls:'btn lime',href:'#contact',text:'Contact us'})]),el('p',{cls:'disc',text:'This post is general information, not legal advice or a promise of any outcome. Rules can change, so check the official sources for your own case.'}));
+ v.append(art);
+ const all=byNew(POSTS).filter(x=>x.status!=='draft'),i=all.findIndex(x=>x.id===p.id);
+ v.append(el('div',{cls:'pager'},[i>0?el('a',{href:'#post-'+all[i-1].id,text:'« Newer post'}):el('span'),el('a',{href:'#home',text:'Home'}),i<all.length-1?el('a',{href:'#post-'+all[i+1].id,text:'Older post »'}):el('span')]));
+ scrollTo(0,0)}
+
+function renderSide(){const all=byNew(POSTS).filter(p=>p.status!=='draft');
+ const picks=[...all.filter(p=>p.featured),...all.filter(p=>!p.featured)].slice(0,4);
+ $('picks').replaceChildren(...(picks.length?picks.map(p=>el('a',{cls:'pick',href:'#post-'+p.id},[coverEl(p),el('b',{text:p.title})])):[el('p',{cls:'hint',text:loaded?'No posts yet.':'Loading…'})]));
+ $('labList').replaceChildren(...CATS.map(c=>{const n=all.filter(p=>p.cat===c.id).length;return n?el('li',{},[el('a',{href:'#label-'+c.id},[c.name,el('span',{text:'('+n+')'})])]):null}).filter(Boolean));
+ const yrs={};for(const p of all){const d=new Date(p.createdAt),y=d.getFullYear(),k=ym(p.createdAt);(yrs[y]=yrs[y]||{})[k]=(yrs[y][k]||[]).concat(p)}
+ $('archive').replaceChildren(...Object.keys(yrs).sort().reverse().map((y,yi)=>{const d=el('details',{},[el('summary',{text:y+' ('+Object.values(yrs[y]).flat().length+')'}),el('ul',{},Object.keys(yrs[y]).sort().reverse().map(k=>el('li',{},[el('a',{href:'#archive-'+k,text:MONTHS[+k.split('-')[1]-1]+' ('+yrs[y][k].length+')'}),el('ul',{},yrs[y][k].map(p=>el('li',{},[el('a',{href:'#post-'+p.id,text:p.title,style:'font-size:14px'})])))])))]);if(!yi)d.open=true;return d}))}
+
+// ---------- messages & subscribers ----------
+const emailOk=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+function showMsg(id,t,ok){const m=$(id);m.hidden=false;m.className='msg '+(ok?'ok':'bad');m.textContent=t}
+async function api(url,opts={}){const r=await fetch(url,{headers:{'Content-Type':'application/json'},credentials:'same-origin',...opts,body:opts.body&&typeof opts.body!=='string'?JSON.stringify(opts.body):opts.body});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Something went wrong. Please try again.');return j}
+async function sendMessage(name,email,topic,body,website,msgId,form){
+ if(!name||!emailOk(email)||body.trim().length<5){showMsg(msgId,'Please fill in your name, a valid email and your message.',false);return}
+ try{await api('/api/contact',{method:'POST',body:{name,email,topic,body,website}});showMsg(msgId,'Thank you! Your message was sent to the Ecera System HR team. We will reply to '+email+'.',true);form.reset()}
+ catch(e){showMsg(msgId,e.message+' You can also email us at us.hr@ecerasystem.com.',false)}}
+$('cForm').addEventListener('submit',async e=>{e.preventDefault();$('cSend').disabled=true;await sendMessage($('cName').value.trim(),$('cEmail').value.trim(),$('cTopic').value,$('cBody').value,$('cWeb').value,'cMsg',e.target);$('cSend').disabled=false});
+$('gForm').addEventListener('submit',async e=>{e.preventDefault();await sendMessage($('gName').value.trim(),$('gEmail').value.trim(),'Sidebar contact form',$('gBody').value,$('gWeb').value,'gMsg',e.target)});
+$('subForm').addEventListener('submit',async e=>{e.preventDefault();const em=$('subEmail').value.trim();if(!emailOk(em))return showMsg('subMsg','Please enter a valid email address.',false);
+ try{await api('/api/subscribe',{method:'POST',body:{email:em}});showMsg('subMsg','You are following Ecera Insights. Thank you!',true);e.target.reset()}catch(err){showMsg('subMsg',err.message,false)}});
+let MAILON=false;
+async function loadInbox(){try{const j=await api('/api/inbox');MSGS=j.messages;SUBS=j.subscribers;MAILON=j.email;const n=MSGS.filter(m=>!m.done).length;$('tabInbox').textContent=n?'Inbox ('+n+')':'Inbox';if(location.hash==='#inbox')renderInbox()}catch{}}
+function renderInbox(){
+ const note=MAILON?null:el('p',{cls:'msg bad',text:'Email is not set up on the server yet, so replies open your own email app. Add BREVO_API_KEY and MAIL_FROM in Render to send replies from here.'});
+ $('inboxList').replaceChildren(...[note].filter(Boolean),...(MSGS.length?MSGS.map(n=>{
+  const ta=el('textarea',{placeholder:'Write your reply…','aria-label':'Reply to '+(n.name||'sender'),style:'width:100%;min-height:90px;margin-top:8px;padding:10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:16px'});
+  const out=el('div',{hidden:''});
+  const box=el('div',{cls:'mrow',style:n.done?'opacity:.75':''},[el('div',{style:'flex:1 1 100%'},[el('b',{text:(n.name||'Someone')+' · '+(n.topic||'Message')}),el('div',{cls:'hint',text:n.email+' · '+shortDate(n.at)+(n.done?' · Replied':'')+(n.emailed?' · Emailed to HR':'')}),el('p',{text:n.body,style:'margin:6px 0 0;white-space:pre-wrap'}),n.reply?el('p',{cls:'hint',text:'Your reply: '+n.reply,style:'white-space:pre-wrap'}):null,MAILON?ta:null,out]),
+   el('span',{style:'display:flex;gap:8px;flex-wrap:wrap'},[
+    MAILON?el('button',{cls:'btn dark',type:'button',text:'Send reply',onclick:async e=>{e.target.disabled=true;try{await api('/api/inbox/'+n.id+'/reply',{method:'POST',body:{text:ta.value}});out.hidden=false;out.className='msg ok';out.textContent='Reply sent to '+n.email+'.';loadInbox()}catch(err){out.hidden=false;out.className='msg bad';out.textContent=err.message}e.target.disabled=false}}):el('a',{cls:'btn dark',href:'mailto:'+encodeURIComponent(n.email)+'?subject='+encodeURIComponent('Re: '+(n.topic||'Your message to Ecera System')),text:'Reply by email'}),
+    el('button',{cls:'btn',type:'button',text:'Copy email',onclick:async e=>{try{await navigator.clipboard.writeText(n.email);e.target.textContent='Copied'}catch{e.target.textContent=n.email}}}),
+    el('button',{cls:'btn',type:'button',text:n.done?'Mark not replied':'Mark replied',onclick:async()=>{try{await api('/api/inbox/'+n.id+'/done',{method:'POST',body:{done:!n.done}});loadInbox()}catch{}}})])]);
+  return box}):[el('p',{cls:'hint',text:'No messages yet.'})]));
+ $('subList').replaceChildren(...(SUBS.length?SUBS.map(s=>el('div',{cls:'mrow'},[el('b',{text:s.email}),el('span',{cls:'hint',text:'Since '+shortDate(s.at)})])):[el('p',{cls:'hint',text:'No subscribers yet.'})]));
+ if(SUBS.length)$('subList').append(el('button',{cls:'btn',type:'button',style:'margin-top:12px',text:'Copy all subscriber emails',onclick:async e=>{try{await navigator.clipboard.writeText(SUBS.map(s=>s.email).join(', '));e.target.textContent='Copied'}catch{e.target.textContent='Copy failed'}}}))}
+
+// ---------- editor ----------
+$('fCat').replaceChildren(...CATS.map(c=>el('option',{value:c.id,text:c.name})));
+const lines=t=>t.split('\n').map(l=>l.trim()).filter(Boolean);
+const pairs=t=>lines(t).map(l=>{const i=l.indexOf('|');return i>0?[l.slice(0,i).trim(),l.slice(i+1).trim()]:[l,'']});
+function formData(){return{title:$('fTitle').value.trim(),cat:$('fCat').value,byline:$('fBy').value.trim()||'Ecera System Team',excerpt:$('fExc').value.trim(),body:$('fBody').value,cover:coverId,takeaways:lines($('fTk').value).slice(0,8),faqs:pairs($('fFaq').value).filter(x=>x[1]).map(([q,a])=>({q,a})),sources:lines($('fSrc').value).map(l=>{const i=l.lastIndexOf('|');return i>0?{label:l.slice(0,i).trim(),url:l.slice(i+1).trim()}:{label:l,url:l}}),tags:$('fTags').value.split(',').map(s=>s.trim().replace(/^#/,'')).filter(Boolean).slice(0,8),featured:$('fFeat').checked,notify:$('fNotify').checked}}
+function fill(p){$('fTitle').value=p.title||'';$('fCat').value=p.cat||'h1b';$('fBy').value=p.byline||'Ecera System Team';$('fExc').value=p.excerpt||'';$('fBody').value=p.body||'';$('fTk').value=(p.takeaways||[]).join('\n');$('fFaq').value=(p.faqs||[]).map(f=>f.q+' | '+f.a).join('\n');$('fSrc').value=(p.sources||[]).map(s=>s.label+' | '+s.url).join('\n');$('fTags').value=(p.tags||[]).join(', ');$('fFeat').checked=!!p.featured;$('fNotify').checked=false;coverId=p.cover||'';$('covInfo').textContent=coverId?'Uploaded image is used':'Label illustration is used';$('pvBox').hidden=true}
+function edMsg(t,ok){showMsg('edMsg',t,ok);$('edMsg').scrollIntoView({block:'nearest'})}
+function insertAt(before,after=''){const ta=$('fBody');const s=ta.selectionStart,e=ta.selectionEnd,v=ta.value,sel=v.slice(s,e);const nl=!after&&s>0&&v[s-1]!=='\n'?'\n':'';ta.value=v.slice(0,s)+nl+before+sel+after+v.slice(e);ta.focus();const pos=s+nl.length+before.length+sel.length;ta.setSelectionRange(pos,pos)}
+document.querySelectorAll('.tb [data-ins]').forEach(b=>b.onclick=()=>insertAt(b.dataset.ins));
+document.querySelectorAll('.tb [data-wrap]').forEach(b=>b.onclick=()=>insertAt(b.dataset.wrap,b.dataset.wrap));
+$('insLink').onclick=()=>insertAt('[','](https://)');
+async function upload(f){if(!canEdit)throw new Error('Please log in as admin to upload images.');if(f.size>6*1024*1024)throw new Error('Please use an image under 6 MB.');const r=await fetch('/api/upload',{method:'POST',headers:{'Content-Type':f.type},body:f});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Upload failed');return j.id}
+$('fCover').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('covInfo').textContent='Uploading…';try{coverId=await upload(f);$('covInfo').textContent='Uploaded image is used'}catch(err){$('covInfo').textContent='Upload failed';edMsg(err.message||'Upload failed',false)}e.target.value=''};
+$('covClear').onclick=()=>{coverId='';$('covInfo').textContent='Label illustration is used'};
+$('fImg').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{insertAt('![image](/img/'+(await upload(f))+')\n')}catch(err){edMsg(err.message||'Upload failed',false)}e.target.value=''};
+$('pvBtn').onclick=()=>{const d=formData(),b=$('pvBox');b.hidden=false;b.replaceChildren();const a=el('article',{cls:'post full'},[el('span',{cls:'fl',text:'PREVIEW',style:'display:inline-block;background:var(--lime);color:#182f31;font-weight:700;font-size:12px;padding:3px 10px;border-radius:4px;margin-bottom:10px'}),el('h2',{cls:'t',text:d.title||'Your title'}),el('div',{cls:'by',text:'Posted by '+d.byline}),coverEl(d)]);if(d.takeaways.length)a.append(el('div',{cls:'tk'},[el('h3',{text:'Key takeaways'}),el('ol',{},d.takeaways.map(t=>el('li',{text:t})))]));const bd=el('div',{cls:'body'});renderBody(d.body,bd);a.append(bd);b.append(a);b.scrollIntoView({behavior:'smooth'})};
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function clean(o){const r={};for(const k of['title','cat','byline','excerpt','body','cover','takeaways','faqs','sources','tags','createdAt','updatedAt','by','featured'])if(o[k]!==undefined)r[k]=o[k];return r}
+function resetForm(){editing=null;curDraft=null;fill({});$('edTitle').textContent='Write a blog';$('pubBtn').textContent='Publish blog';$('edMsg').hidden=true}
+$('resetBtn').onclick=resetForm;
+let busy=false;
+async function save(status){const d=formData();
+ if(!d.title)return edMsg('Please add a title.',false);
+ if(status==='published'&&d.body.trim().split(/\s+/).length<20)return edMsg('Please write at least 20 words in the blog.',false);
+ const bad=d.sources.find(s=>!/^(https:\/\/|mailto:)/i.test(s.url));if(bad)return edMsg('Each source needs a link starting with https:// ('+bad.label+').',false);
+ if(busy)return;busy=true;$('pubBtn').disabled=true;$('draftBtn').disabled=true;
+ try{let p;if(editing)p=await api('/api/posts/'+editing,{method:'PUT',body:{...d,status}});else p=await api('/api/posts',{method:'POST',body:{...d,status}});
+  await loadPosts();editing=null;
+  if(status==='draft'){edMsg('Draft saved. Only admins can see drafts.',true);editing=p.id;$('edTitle').textContent='Edit draft'}
+  else location.hash='post-'+p.id}
+ catch(e){edMsg('Could not save: '+e.message,false)}finally{busy=false;$('pubBtn').disabled=false;$('draftBtn').disabled=false}}
+$('postForm').addEventListener('submit',e=>{e.preventDefault();save('published')});
+$('draftBtn').onclick=()=>save('draft');
+function renderManage(){$('manage').hidden=!canEdit;if(!canEdit)return;
+ const pub=byNew(POSTS).filter(p=>p.status!=='draft'),dr=byNew(POSTS).filter(p=>p.status==='draft');
+ const row=p=>el('div',{cls:'mrow'},[el('b',{text:p.title}),el('span',{cls:'hint',text:catOf(p.cat).name+' · '+shortDate(p.createdAt)+(p.featured?' · Featured':'')}),el('span',{style:'display:flex;gap:8px'},[el('a',{cls:'btn',href:'#edit-'+p.id,text:'Edit'}),el('button',{cls:'btn',type:'button',text:'Delete',onclick:()=>askDelete(p)})])]);
+ $('mineList').replaceChildren(...(pub.length?pub.map(row):[el('p',{cls:'hint',text:'No blogs yet.'})]));
+ $('draftList').replaceChildren(...(dr.length?dr.map(row):[el('p',{cls:'hint',text:'No drafts.'})]))}
+let pendingDel=null;const dlg=$('dlg');
+function askDelete(p){pendingDel=p;$('dlgT').textContent='Delete this post?';$('dlgP').textContent='"'+p.title+'" will be removed for everyone. This cannot be undone.';dlg.showModal()}
+$('dlgNo').onclick=()=>dlg.close();
+$('dlgYes').onclick=async()=>{dlg.close();if(!pendingDel)return;try{await api('/api/posts/'+pendingDel.id,{method:'DELETE'});await loadPosts();edMsg('Blog deleted.',true)}catch{edMsg('Could not delete the post.',false)}pendingDel=null};
+
+// ---------- router ----------
+let lastRoute='';
+function route(){const h=location.hash.slice(1)||'home';let v='list';document.title='Ecera Insights';
+ if(h!==lastRoute&&!h.startsWith('post-'))st.page=st.page&&h===lastRoute?st.page:0;
+ if(h.startsWith('post-'))v='post';else if(h.startsWith('edit-')||h==='write')v='write';else if(['about','contact','inbox','login'].includes(h))v=h;
+ document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
+ document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===h||(h.startsWith('edit-')&&a.dataset.v==='write')));
+ if(v==='list'){if(h.startsWith('label-'))renderList('label',h.slice(6));else if(h.startsWith('archive-'))renderList('archive',h.slice(8));else if(h==='search')renderList('search');else renderList('home')}
+ if(v==='post')renderPost(h.slice(5));
+ if(v==='about'){const c=$('aboutCov');c.replaceChildren(...coverEl({cat:'company'}).childNodes)}
+ if(v==='write'){$('edLocked').hidden=canEdit;$('postForm').hidden=!canEdit;$('edLocked').replaceChildren('Please ',el('a',{href:'#login',text:'log in as admin'}),' to write a blog.');
+  if(h.startsWith('edit-')){const p=POSTS.find(x=>x.id===h.slice(5));if(p&&editing!==p.id){editing=p.id;curDraft=null;fill(p);$('edTitle').textContent='Edit blog';$('pubBtn').textContent='Update blog'}}else if(editing)resetForm();renderManage()}
+ if(v==='inbox'){if(canEdit)loadInbox();if(!canEdit){$('inboxList').replaceChildren(el('p',{cls:'hint',text:'Only the blog owner and editors can see the inbox.'}));$('subList').replaceChildren()}else renderInbox()}
+ renderSide();
+ if(h!==lastRoute&&v!=='post')scrollTo(0,0);lastRoute=h}
+addEventListener('hashchange',route);
+$('sForm').addEventListener('submit',e=>{e.preventDefault();st.q=$('sQ').value.trim();if(!st.q)return;st.page=0;if(location.hash==='#search')route();else location.hash='search'});
+$('yr').textContent=new Date().getFullYear();
+route();
+
+// ---------- backend ----------
+async function loadPosts(){try{POSTS=(await api('/api/posts')).filter(p=>p.title&&p.createdAt);failed=false}catch{failed=!POSTS.length}loaded=true}
+function setAdmin(on){canEdit=on;$('tabWrite').hidden=!on;$('tabInbox').hidden=!on;$('tabLogout').hidden=!on;$('ftLogin').hidden=on}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();try{await api('/api/login',{method:'POST',body:{password:$('lPass').value}});$('lPass').value='';setAdmin(true);await loadPosts();loadInbox();location.hash='write'}catch(err){showMsg('lMsg',err.message,false)}});
+$('tabLogout').addEventListener('click',async e=>{e.preventDefault();try{await api('/api/logout',{method:'POST'})}catch{}setAdmin(false);await loadPosts();location.hash='home';route()});
+(async()=>{try{const me=await api('/api/me');setAdmin(!!me.admin)}catch{}await loadPosts();route();if(canEdit)loadInbox()})();
+}
+</script>
+</body>
+</html>
