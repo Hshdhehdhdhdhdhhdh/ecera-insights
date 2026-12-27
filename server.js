@@ -29,6 +29,7 @@ if (process.env.DATABASE_URL) {
       await q(`CREATE TABLE IF NOT EXISTS messages (id SERIAL PRIMARY KEY, data JSONB NOT NULL, created_at BIGINT NOT NULL)`);
       await q(`CREATE TABLE IF NOT EXISTS subscribers (email TEXT PRIMARY KEY, created_at BIGINT NOT NULL)`);
       await q(`CREATE TABLE IF NOT EXISTS images (id TEXT PRIMARY KEY, type TEXT NOT NULL, data BYTEA NOT NULL)`);
+      await q(`CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL)`);
       const { rows } = await q('SELECT COUNT(*)::int AS n FROM posts');
       if (rows[0].n === 0) for (const p of seed()) await this.savePost(p);
     },
@@ -43,6 +44,8 @@ if (process.env.DATABASE_URL) {
     async subscribers() { return (await q('SELECT email, created_at AS at FROM subscribers ORDER BY created_at DESC')).rows.map(r => ({ email: r.email, at: Number(r.at) })); },
     async saveImage(id, type, buf) { await q('INSERT INTO images (id, type, data) VALUES ($1,$2,$3)', [id, type, buf]); },
     async image(id) { const { rows } = await q('SELECT type, data FROM images WHERE id=$1', [id]); return rows[0] || null; },
+    async getSetting(k) { const { rows } = await q('SELECT value FROM settings WHERE key=$1', [k]); return rows[0] ? rows[0].value : null; },
+    async setSetting(k, v) { if (v === null) await q('DELETE FROM settings WHERE key=$1', [k]); else await q('INSERT INTO settings (key, value) VALUES ($1,$2) ON CONFLICT (key) DO UPDATE SET value=$2', [k, JSON.stringify(v)]); },
   };
 } else {
   // Local file storage – fine for testing on your computer. On Render the disk is wiped on every deploy, so use PostgreSQL there.
@@ -62,6 +65,8 @@ if (process.env.DATABASE_URL) {
     async addSubscriber(email) { if (!db.subscribers.find(s => s.email === email)) { db.subscribers.push({ email, at: Date.now() }); save(); } },
     async subscribers() { return [...db.subscribers].sort((a, b) => b.at - a.at); },
     async saveImage(id, type, buf) { fs.writeFileSync(path.join(dir, 'img', id), buf); fs.writeFileSync(path.join(dir, 'img', id + '.type'), type); },
+    async getSetting(k) { return (db.settings || {})[k] ?? null; },
+    async setSetting(k, v) { db.settings = db.settings || {}; if (v === null) delete db.settings[k]; else db.settings[k] = v; save(); },
     async image(id) { const f = path.join(dir, 'img', id); return fs.existsSync(f) ? { type: fs.readFileSync(f + '.type', 'utf8'), data: fs.readFileSync(f) } : null; },
   };
 }
@@ -120,12 +125,53 @@ app.use(express.json({ limit: '1mb' }));
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 app.get('/api/me', (req, res) => res.json({ admin: isAdmin(req), email: !!mailer }));
 
-app.post('/api/login', (req, res) => {
+// Password set through "Forgot password?" is stored hashed in the database. It is used until ADMIN_PASSWORD is changed in Render.
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || NOTIFY_TO;
+const envFp = () => crypto.createHash('sha256').update('env:' + ADMIN_PASSWORD).digest('hex');
+const hashPw = (pw, salt = crypto.randomBytes(16).toString('hex')) => ({ salt, hash: crypto.scryptSync(pw, salt, 32).toString('hex') });
+async function checkPassword(pw) {
+  const ov = await store.getSetting('admin_pw');
+  if (ov && ov.envFp === envFp()) { const h = Buffer.from(hashPw(pw, ov.salt).hash, 'hex'), g = Buffer.from(ov.hash, 'hex'); return h.length === g.length && crypto.timingSafeEqual(h, g); }
+  if (!ADMIN_PASSWORD) return null;
+  const a = crypto.createHash('sha256').update(pw).digest(), b = crypto.createHash('sha256').update(ADMIN_PASSWORD).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+const siteUrl = req => (process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
+
+app.post('/api/forgot', async (req, res) => {
+  if (limited(req, 'forgot', 3)) return res.status(429).json({ error: 'Too many requests. Wait 10 minutes.' });
+  if (!mailer) return res.status(400).json({ error: 'Email is not set up on the server, so a reset link cannot be sent. Change ADMIN_PASSWORD in Render → Environment instead.' });
+  const token = crypto.randomBytes(32).toString('hex');
+  await store.setSetting('reset', { hash: crypto.createHash('sha256').update(token).digest('hex'), exp: Date.now() + 30 * 60 * 1000 });
+  const link = `${siteUrl(req)}/#reset-${token}`;
+  try {
+    await sendMail({ to: ADMIN_EMAIL, subject: 'Reset your Ecera Insights admin password',
+      text: `Someone asked to reset the admin password for Ecera Insights.\n\nSet a new password here (the link works once, for 30 minutes):\n${link}\n\nIf this wasn't you, ignore this email. Your password stays the same.\n\nEcera System · us.hr@ecerasystem.com`,
+      html: `<p>Someone asked to reset the admin password for <b>Ecera Insights</b>.</p><p><a href="${esc(link)}" style="background:#f5b400;color:#0d2c2e;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:bold">Set a new password</a></p><p>The link works once, for 30 minutes. If this wasn't you, ignore this email. Your password stays the same.</p><p style="color:#666">Ecera System · us.hr@ecerasystem.com</p>` });
+  } catch (e) { console.error('reset mail failed', e.message); return res.status(502).json({ error: 'Could not send the email. Try again later, or change ADMIN_PASSWORD in Render.' }); }
+  const [u, d] = ADMIN_EMAIL.split('@');
+  res.json({ ok: true, sentTo: u.slice(0, 2) + '***@' + d });
+});
+
+app.post('/api/reset', async (req, res) => {
+  if (limited(req, 'reset', 10)) return res.status(429).json({ error: 'Too many tries. Wait 10 minutes.' });
+  const token = str(req.body.token, 100), pw = str(req.body.password, 200);
+  if (pw.length < 8) return res.status(400).json({ error: 'Use at least 8 characters.' });
+  const r = await store.getSetting('reset');
+  const h = crypto.createHash('sha256').update(token).digest('hex');
+  if (!r || Date.now() > r.exp || h.length !== r.hash.length || !crypto.timingSafeEqual(Buffer.from(h), Buffer.from(r.hash)))
+    return res.status(400).json({ error: 'This link has expired or was already used. Ask for a new one.' });
+  await store.setSetting('admin_pw', { ...hashPw(pw), envFp: envFp(), at: Date.now() });
+  await store.setSetting('reset', null);
+  res.json({ ok: true });
+});
+
+app.post('/api/login', async (req, res) => {
   if (limited(req, 'login', 10)) return res.status(429).json({ error: 'Too many tries. Wait 10 minutes.' });
   const pw = str(req.body.password, 200);
-  if (!ADMIN_PASSWORD) return res.status(500).json({ error: 'ADMIN_PASSWORD is not set on the server.' });
-  const a = crypto.createHash('sha256').update(pw).digest(), b = crypto.createHash('sha256').update(ADMIN_PASSWORD).digest();
-  if (!crypto.timingSafeEqual(a, b)) return res.status(401).json({ error: 'Wrong password.' });
+  const ok = await checkPassword(pw);
+  if (ok === null) return res.status(500).json({ error: 'ADMIN_PASSWORD is not set on the server.' });
+  if (!ok) return res.status(401).json({ error: 'Wrong password.' });
   // "Remember me": stay signed in on this device for 30 days; otherwise until the browser is closed (max 1 day).
   const remember = req.body.remember === true || req.body.remember === 'true';
   const days = remember ? 30 : 1;

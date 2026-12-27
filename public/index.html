@@ -194,7 +194,16 @@ dialog{border:0;border-radius:12px;padding:22px;max-width:420px;background:var(-
     <h2 class="t" id="lTitle">Admin login</h2>
     <p class="by">Log in to write blogs and read messages.</p>
     <div id="lMsg" hidden></div>
-    <form id="loginForm" autocomplete="on"><input type="text" name="username" autocomplete="username" value="admin" hidden aria-hidden="true"><div class="f"><label for="lPass">Admin password</label><input id="lPass" name="password" type="password" autocomplete="current-password" required></div><label style="display:flex;gap:8px;align-items:center;margin:4px 0 14px;font-size:14px"><input type="checkbox" id="lRemember" checked> Remember me on this device for 30 days</label><button class="btn dark" type="submit">Log in</button><p class="hint" style="margin-top:12px;font-size:13px">Tip: when your browser asks “Save password?”, click Save. Next time it fills in for you. Forgot it? The password is the <b>ADMIN_PASSWORD</b> value in Render → ecera-insights → Environment.</p></form>
+    <form id="loginForm" autocomplete="on"><input type="text" name="username" autocomplete="username" value="admin" hidden aria-hidden="true"><div class="f"><label for="lPass">Admin password</label><input id="lPass" name="password" type="password" autocomplete="current-password" required></div><label style="display:flex;gap:8px;align-items:center;margin:4px 0 14px;font-size:14px"><input type="checkbox" id="lRemember" checked> Remember me on this device for 30 days</label><button class="btn dark" type="submit">Log in</button> <a href="#" id="forgotLink" style="margin-left:14px;font-size:14px">Forgot password?</a><p class="hint" style="margin-top:12px;font-size:13px">Tip: when your browser asks “Save password?”, click Save. Next time it fills in for you. Forgot it? Click <b>Forgot password?</b> to get a reset link by email.</p></form>
+  </article>
+</section>
+
+<section id="v-reset" class="view" hidden>
+  <article class="post" style="max-width:460px">
+    <h2 class="t">Set a new password</h2>
+    <p class="by">Choose a new admin password (at least 8 characters).</p>
+    <div id="rMsg" hidden></div>
+    <form id="resetForm" autocomplete="on"><input type="text" name="username" autocomplete="username" value="admin" hidden aria-hidden="true"><div class="f"><label for="rPass">New password</label><input id="rPass" type="password" autocomplete="new-password" minlength="8" required></div><div class="f"><label for="rPass2">Type it again</label><input id="rPass2" type="password" autocomplete="new-password" minlength="8" required></div><button class="btn dark" type="submit">Save new password</button></form>
   </article>
 </section>
 
@@ -402,7 +411,7 @@ $('dlgYes').onclick=async()=>{dlg.close();if(!pendingDel)return;try{await api('/
 let lastRoute='';
 function route(){const h=location.hash.slice(1)||'home';let v='list';document.title='Ecera Insights';
  if(h!==lastRoute&&!h.startsWith('post-'))st.page=st.page&&h===lastRoute?st.page:0;
- if(h.startsWith('post-'))v='post';else if(h.startsWith('edit-')||h==='write')v='write';else if(['about','contact','inbox','login'].includes(h))v=h;
+ if(h.startsWith('reset-'))v='reset';else if(h.startsWith('post-'))v='post';else if(h.startsWith('edit-')||h==='write')v='write';else if(['about','contact','inbox','login'].includes(h))v=h;
  if(v==='write'&&!canEdit){v='login'}
  $('lTitle').textContent=(h==='write'||h.startsWith('edit-'))&&!canEdit?'Log in to write a blog':'Admin login';
  document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
@@ -424,6 +433,8 @@ route();
 async function loadPosts(){try{POSTS=(await api('/api/posts')).filter(p=>p.title&&p.createdAt);failed=false}catch{failed=!POSTS.length}loaded=true}
 function setAdmin(on){canEdit=on;$('tabWrite').hidden=false;$('tabInbox').hidden=!on;$('tabLogout').hidden=!on}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();try{await api('/api/login',{method:'POST',body:{password:$('lPass').value,remember:$('lRemember').checked}});$('lPass').value='';setAdmin(true);await loadPosts();loadInbox();if(location.hash==='#write')route();else location.hash='write'}catch(err){showMsg('lMsg',err.message,false)}});
+$('forgotLink').addEventListener('click',async e=>{e.preventDefault();if(!confirm('Send a password reset link to the company email?'))return;try{const r=await api('/api/forgot',{method:'POST',body:{}});showMsg('lMsg','Reset link sent to '+r.sentTo+'. Open that email and click the link within 30 minutes.',true)}catch(err){showMsg('lMsg',err.message,false)}});
+$('resetForm').addEventListener('submit',async e=>{e.preventDefault();const a=$('rPass').value,b=$('rPass2').value;if(a!==b){showMsg('rMsg','The two passwords do not match.',false);return}try{await api('/api/reset',{method:'POST',body:{token:location.hash.slice(7),password:a}});$('rPass').value=$('rPass2').value='';$('resetForm').hidden=true;showMsg('rMsg','Password changed. You can now log in with your new password.',true);history.replaceState(null,'','#login');setTimeout(()=>{$('resetForm').hidden=false;route()},2500)}catch(err){showMsg('rMsg',err.message,false)}});
 $('tabLogout').addEventListener('click',async e=>{e.preventDefault();try{await api('/api/logout',{method:'POST'})}catch{}setAdmin(false);await loadPosts();location.hash='home';route()});
 (async()=>{try{const me=await api('/api/me');setAdmin(!!me.admin)}catch{}await loadPosts();route();if(canEdit)loadInbox()})();
 }
