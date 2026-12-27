@@ -126,8 +126,11 @@ app.post('/api/login', (req, res) => {
   if (!ADMIN_PASSWORD) return res.status(500).json({ error: 'ADMIN_PASSWORD is not set on the server.' });
   const a = crypto.createHash('sha256').update(pw).digest(), b = crypto.createHash('sha256').update(ADMIN_PASSWORD).digest();
   if (!crypto.timingSafeEqual(a, b)) return res.status(401).json({ error: 'Wrong password.' });
-  const exp = Date.now() + 7 * 864e5;
-  res.setHeader('Set-Cookie', `es_admin=${exp}.${sign('admin:' + exp)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${7 * 86400}${IS_PROD ? '; Secure' : ''}`);
+  // "Remember me": stay signed in on this device for 30 days; otherwise until the browser is closed (max 1 day).
+  const remember = req.body.remember === true || req.body.remember === 'true';
+  const days = remember ? 30 : 1;
+  const exp = Date.now() + days * 864e5;
+  res.setHeader('Set-Cookie', `es_admin=${exp}.${sign('admin:' + exp)}; Path=/; HttpOnly; SameSite=Lax${remember ? `; Max-Age=${days * 86400}` : ''}${IS_PROD ? '; Secure' : ''}`);
   res.json({ ok: true });
 });
 app.post('/api/logout', (req, res) => { res.setHeader('Set-Cookie', 'es_admin=; Path=/; Max-Age=0'); res.json({ ok: true }); });
@@ -225,5 +228,16 @@ app.post('/api/inbox/:id/reply', needAdmin, async (req, res) => {
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
-store.init().then(() => app.listen(PORT, () => console.log(`Ecera Insights running on port ${PORT}${mailer ? ' (email on)' : ' (email off)'}`)))
+// One-time fix for posts already saved: correct the DOL portability fact sheet label (62W, not 62H).
+async function fixSources() {
+  for (const p of await store.posts()) {
+    const txt = JSON.stringify(p);
+    if (!/62H/i.test(txt) || !/portability/i.test(txt)) continue;
+    const fixed = JSON.parse(txt
+      .replace(/Fact Sheet #62H: H-1B portability/g, 'Fact Sheet #62W: H-1B portability')
+      .replace(/fact-sheets\/62H-H1B-portability/gi, 'fact-sheets/62w-h1b-portability'));
+    await store.savePost(fixed);
+  }
+}
+store.init().then(fixSources).then(() => app.listen(PORT, () => console.log(`Ecera Insights running on port ${PORT}${mailer ? ' (email on)' : ' (email off)'}`)))
   .catch(e => { console.error('Startup failed:', e); process.exit(1); });
